@@ -108,7 +108,13 @@ def default_program() -> list[ProgramStep]:
         ProgramStep(10, CMD_STORE, OP_NOP, 3, 0, 0, 0),
         ProgramStep(11, CMD_EXEC, OP_NEG, 1, 0, 1, 0),
         ProgramStep(12, CMD_STORE, OP_NOP, 1, 0, 0, 0),
-        ProgramStep(13, CMD_NOP, OP_NOP, 0, 0, 0, 0),
+        # Campaign extension: ISZERO on a nonzero operand, and a SUB that saturates at -1.
+        ProgramStep(13, CMD_EXEC, OP_ISZERO, 0, 0, 3, 0),
+        ProgramStep(14, CMD_STORE, OP_NOP, 3, 0, 0, 0),
+        ProgramStep(15, CMD_LOAD, OP_NOP, 0, 0, 1, -1),
+        ProgramStep(16, CMD_EXEC, OP_SUB, 1, 0, 2, 0),
+        ProgramStep(17, CMD_STORE, OP_NOP, 2, 0, 0, 0),
+        ProgramStep(18, CMD_NOP, OP_NOP, 0, 0, 0, 0),
     ]
 
 
